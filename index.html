@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en-CA">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07111f">
     <meta property="og:title" content="Fabio Rodrigues | IT Support Portfolio">
-    <meta property="og:description" content="IT support, systems, hardware maintenance and infrastructure projects.">
-    <meta property="og:image" content="https://fabiorodriguesinfotech.github.io/potifolio/thumbnail.png">
-    <meta property="og:url" content="https://fabiorodriguesinfotech.github.io/potifolio/">
+    <meta property="og:description" content="IT support, N1/N2 user assistance, systems troubleshooting, hardware maintenance and network infrastructure.">
+    <meta property="og:image" content="https://fabiorenansrodrigues.github.io/portfolio/thumbnail.png">
+    <meta property="og:url" content="https://fabiorenansrodrigues.github.io/portfolio/">
     <meta property="og:type" content="website">
     <title>Fabio Rodrigues | IT Support Portfolio</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
         :root {
             color-scheme: dark;
@@ -473,8 +474,7 @@
 
         .skills-grid,
         .projects-grid,
-        .cert-grid,
-        .cred-grid {
+        .cert-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 17px;
@@ -482,8 +482,7 @@
 
         .skill-card,
         .project-card,
-        .cert-card,
-        .cred-card {
+        .cert-card {
             position: relative;
             min-width: 0;
             overflow: hidden;
@@ -501,8 +500,7 @@
 
         .skill-card::before,
         .project-card::before,
-        .cert-card::before,
-        .cred-card::before {
+        .cert-card::before {
             position: absolute;
             top: 0;
             right: 18px;
@@ -516,8 +514,7 @@
 
         .skill-card:hover,
         .project-card:hover,
-        .cert-card:hover,
-        .cred-card:hover {
+        .cert-card:hover {
             transform: translateY(-6px);
             border-color: rgba(102, 227, 196, 0.43);
             background: linear-gradient(145deg, rgba(21, 49, 75, 0.94), rgba(11, 30, 49, 0.9));
@@ -526,8 +523,7 @@
 
         .skill-card:hover::before,
         .project-card:hover::before,
-        .cert-card:hover::before,
-        .cred-card:hover::before {
+        .cert-card:hover::before {
             opacity: 1;
         }
 
@@ -742,39 +738,6 @@
             background: linear-gradient(145deg, rgba(102, 227, 196, 0.1), rgba(114, 168, 255, 0.07));
             color: var(--accent);
             font-size: 2.2rem;
-        }
-
-        .cred-grid {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-        }
-
-        .cred-card {
-            display: flex;
-            min-height: 160px;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 22px 16px;
-            text-align: center;
-            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-        }
-
-        .cred-card > i {
-            margin-bottom: 14px;
-            color: var(--accent);
-            font-size: 1.65rem;
-        }
-
-        .cred-card h3 {
-            margin-bottom: 5px;
-            color: #f0f6ff;
-            font-size: 0.89rem;
-            font-weight: 740;
-        }
-
-        .cred-card p {
-            color: var(--muted);
-            font-size: 0.76rem;
         }
 
         .site-footer {
@@ -1070,10 +1033,6 @@
             .cert-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
-
-            .cred-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
         }
 
         @media (max-width: 700px) {
@@ -1092,10 +1051,6 @@
 
             .site-nav a {
                 font-size: 0.72rem;
-            }
-
-            .site-nav a:nth-child(4) {
-                display: none;
             }
 
             main {
@@ -1132,10 +1087,6 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .cred-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
             .footer-inner {
                 width: min(100% - 32px, var(--content));
                 align-items: flex-start;
@@ -1167,11 +1118,6 @@
             .cert-placeholder-icon {
                 height: 115px;
                 min-height: 115px;
-            }
-
-            .cred-card {
-                min-height: 145px;
-                padding: 17px 12px;
             }
 
             .modal {
@@ -1215,12 +1161,14 @@
         }
     </style>
 </head>
+
 <body>
     <div class="video-background" aria-hidden="true">
         <video autoplay muted loop playsinline>
             <source src="bg.mp4" type="video/mp4">
         </video>
     </div>
+
     <div class="video-overlay" aria-hidden="true"></div>
     <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -1230,11 +1178,11 @@
                 <span class="brand-mark">FR</span>
                 <span>FABIO RODRIGUES</span>
             </a>
+
             <nav class="site-nav" aria-label="Main navigation">
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#certifications">Certifications</a>
-                <a href="#credentials">Credentials</a>
                 <a href="#contact">Contact</a>
             </nav>
         </div>
@@ -1244,19 +1192,39 @@
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-copy">
                 <p class="eyebrow">IT Support · Systems · Hardware</p>
+
                 <h1 id="hero-title">FABIO <span>RODRIGUES</span></h1>
-                <p class="hero-role">User Support Technician | Innovation &amp; Hardware Solutions</p>
-                <p class="hero-description">IT support professional focused on user assistance, systems troubleshooting, hardware maintenance and practical technology solutions.</p>
+
+                <p class="hero-role">User Support Technician | N1/N2 Support &amp; IT Infrastructure</p>
+
+                <p class="hero-description">
+                    IT Support Technician with over 3 years of hands-on experience providing on-site and remote N1/N2 support across more than 75 public-sector locations. Skilled in Windows, Active Directory, network troubleshooting, hardware maintenance and user-focused incident resolution.
+                </p>
+
                 <div class="hero-actions">
-                    <a class="button-link" href="#skills"><i class="fas fa-layer-group" aria-hidden="true"></i> Explore my skills</a>
-                    <a class="button-link secondary" href="resume.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> Download resume</a>
-                    <a class="button-link secondary" href="mailto:fabio.rodrigues.infotech@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Get in touch</a>
+                    <a class="button-link" href="#skills">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i>
+                        Explore my skills
+                    </a>
+
+                    <a class="button-link secondary" href="curriculo.pdf" download>
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                        Download resume
+                    </a>
+
+                    <a class="button-link secondary" href="mailto:fabio.rodrigues.infotech@gmail.com">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        Get in touch
+                    </a>
                 </div>
             </div>
+
             <div class="hero-orbit" aria-hidden="true">
                 <span class="orbit-dot one"></span>
                 <span class="orbit-dot two"></span>
-                <div class="orbit-core"><i class="fas fa-laptop-code"></i></div>
+                <div class="orbit-core">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
             </div>
         </section>
 
@@ -1264,8 +1232,13 @@
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">Technical expertise</p>
-                    <h2 class="section-title" id="skills-title"><i class="fas fa-bolt" aria-hidden="true"></i> Technical Skills</h2>
-                    <p class="section-intro">A practical overview of the systems, tools and support areas I work with.</p>
+                    <h2 class="section-title" id="skills-title">
+                        <i class="fas fa-bolt" aria-hidden="true"></i>
+                        Technical Skills
+                    </h2>
+                    <p class="section-intro">
+                        A practical overview of the systems, tools and support areas I work with.
+                    </p>
                 </div>
             </div>
 
@@ -1278,6 +1251,7 @@
                     <button class="filter-button" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
                     <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
                 </div>
+
                 <label class="skill-search">
                     <i class="fas fa-search" aria-hidden="true"></i>
                     <input id="skillSearch" type="search" placeholder="Search skills..." autocomplete="off" aria-label="Search technical skills">
@@ -1287,7 +1261,9 @@
             <div class="skills-grid" id="skillsGrid">
                 <article class="skill-card" data-category="end-user" data-search="microsoft office libreoffice licence licensing activation installation configuration customization">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-file-word" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-file-word" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Microsoft Office &amp; LibreOffice</h3>
                             <span class="skill-type">Productivity software</span>
@@ -1301,7 +1277,9 @@
 
                 <article class="skill-card" data-category="systems" data-search="windows installation licence licensing configuration advanced troubleshooting registry command prompt cmd permissions access network drive mapping event viewer analysis root cause">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fa-brands fa-windows" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fa-brands fa-windows" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Windows</h3>
                             <span class="skill-type">Operating systems</span>
@@ -1316,23 +1294,28 @@
                     </ul>
                 </article>
 
-                <article class="skill-card" data-category="infrastructure" data-search="active directory dhcp dns directory services network services troubleshooting">
+                <article class="skill-card" data-category="infrastructure" data-search="active directory ad gpo group policy dhcp dns directory services network services troubleshooting">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-sitemap" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
-                            <h3>Active Directory, DHCP &amp; DNS</h3>
+                            <h3>Active Directory, GPO, DHCP &amp; DNS</h3>
                             <span class="skill-type">Directory &amp; network services</span>
                         </div>
                     </div>
                     <ul class="skill-list">
                         <li>Active Directory environment support</li>
+                        <li>Group Policy (GPO) support</li>
                         <li>DHCP and DNS troubleshooting</li>
                     </ul>
                 </article>
 
-                <article class="skill-card" data-category="systems" data-search="linux installation configuration troubleshooting operating system debian">
+                <article class="skill-card" data-category="systems" data-search="linux installation configuration troubleshooting operating system debian servers firewall">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fa-brands fa-linux" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fa-brands fa-linux" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Linux</h3>
                             <span class="skill-type">Operating systems</span>
@@ -1341,12 +1324,15 @@
                     <ul class="skill-list">
                         <li>Installation and configuration</li>
                         <li>System troubleshooting</li>
+                        <li>Basic server and Linux firewall support</li>
                     </ul>
                 </article>
 
                 <article class="skill-card" data-category="end-user" data-search="digital certificate certificate usb token cloud installation troubleshooting">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Digital Certificates</h3>
                             <span class="skill-type">Authentication</span>
@@ -1360,7 +1346,9 @@
 
                 <article class="skill-card" data-category="end-user" data-search="cloud drive storage configuration troubleshooting user support">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Cloud Storage &amp; Drive Support</h3>
                             <span class="skill-type">Cloud services</span>
@@ -1372,12 +1360,14 @@
                     </ul>
                 </article>
 
-                <article class="skill-card" data-category="hardware" data-search="hardware maintenance lenovo dell corrective preventive thermal paste replacement upgrades troubleshooting stress tests diagnostics">
+                <article class="skill-card" data-category="hardware" data-search="hardware maintenance lenovo dell hp corrective preventive thermal paste replacement upgrades troubleshooting stress tests diagnostics">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Hardware Maintenance</h3>
-                            <span class="skill-type">Lenovo &amp; Dell systems</span>
+                            <span class="skill-type">Lenovo, Dell &amp; HP systems</span>
                         </div>
                     </div>
                     <ul class="skill-list">
@@ -1390,7 +1380,9 @@
 
                 <article class="skill-card" data-category="data" data-search="database databases mysql mariadb relational data">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-database" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Database Systems</h3>
                             <span class="skill-type">Database platforms</span>
@@ -1402,23 +1394,27 @@
                     </ul>
                 </article>
 
-                <article class="skill-card" data-category="infrastructure" data-search="network networking lan wan configuration troubleshooting connectivity">
+                <article class="skill-card" data-category="infrastructure" data-search="network networking lan wan tcp ip configuration troubleshooting connectivity">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-network-wired" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Networking</h3>
                             <span class="skill-type">Network infrastructure</span>
                         </div>
                     </div>
                     <ul class="skill-list">
-                        <li>LAN/WAN configuration</li>
-                        <li>Network troubleshooting</li>
+                        <li>TCP/IP and LAN/WAN configuration</li>
+                        <li>Network connectivity troubleshooting</li>
                     </ul>
                 </article>
 
                 <article class="skill-card" data-category="end-user" data-search="printers printer drivers installation configuration network scanner troubleshooting scanning">
                     <div class="skill-card-top">
-                        <div class="skill-icon"><i class="fas fa-print" aria-hidden="true"></i></div>
+                        <div class="skill-icon">
+                            <i class="fas fa-print" aria-hidden="true"></i>
+                        </div>
                         <div class="skill-card-heading">
                             <h3>Printers &amp; Scanners</h3>
                             <span class="skill-type">Peripherals</span>
@@ -1430,7 +1426,61 @@
                         <li>Troubleshooting</li>
                     </ul>
                 </article>
-                <p class="empty-state" id="emptySkills">No matching skills found. Try another search term or filter.</p>
+
+                <article class="skill-card" data-category="end-user" data-search="service desk help desk incident management ticket management OTRS GLPI SLA ITIL triage escalation">
+                    <div class="skill-card-top">
+                        <div class="skill-icon">
+                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        </div>
+                        <div class="skill-card-heading">
+                            <h3>Service Desk &amp; Incident Management</h3>
+                            <span class="skill-type">OTRS &amp; GLPI</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Incident registration and triage</li>
+                        <li>Ticket tracking, escalation and resolution</li>
+                        <li>SLA monitoring and ITIL practices</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="end-user" data-search="mobile devices smartphones ios android configuration troubleshooting user support">
+                    <div class="skill-card-top">
+                        <div class="skill-icon">
+                            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        </div>
+                        <div class="skill-card-heading">
+                            <h3>Mobile Device Support</h3>
+                            <span class="skill-type">iOS &amp; Android</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Mobile device configuration</li>
+                        <li>Application and connectivity troubleshooting</li>
+                        <li>End-user assistance</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="infrastructure" data-search="structured cabling network cables racks installation organization infrastructure">
+                    <div class="skill-card-top">
+                        <div class="skill-icon">
+                            <i class="fas fa-ethernet" aria-hidden="true"></i>
+                        </div>
+                        <div class="skill-card-heading">
+                            <h3>Structured Cabling</h3>
+                            <span class="skill-type">Physical infrastructure</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Network cabling installation</li>
+                        <li>Network rack organization</li>
+                        <li>Physical network infrastructure support</li>
+                    </ul>
+                </article>
+
+                <p class="empty-state" id="emptySkills">
+                    No matching skills found. Try another search term or filter.
+                </p>
             </div>
         </section>
 
@@ -1438,10 +1488,16 @@
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">Selected work</p>
-                    <h2 class="section-title" id="projects-title"><i class="fas fa-microchip" aria-hidden="true"></i> Hardware &amp; Systems Projects</h2>
-                    <p class="section-intro">Selected technical projects demonstrating practical problem-solving and implementation.</p>
+                    <h2 class="section-title" id="projects-title">
+                        <i class="fas fa-microchip" aria-hidden="true"></i>
+                        Hardware &amp; Systems Projects
+                    </h2>
+                    <p class="section-intro">
+                        Selected technical projects demonstrating practical problem-solving and implementation.
+                    </p>
                 </div>
             </div>
+
             <div class="projects-grid">
                 <button class="project-card" type="button" data-project="sigma">
                     <span class="project-icon"><i class="fas fa-database" aria-hidden="true"></i></span>
@@ -1449,36 +1505,42 @@
                     <p>Asset management database built to track hardware lifecycles and optimize inventory.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="kiosk">
                     <span class="project-icon"><i class="fas fa-keyboard" aria-hidden="true"></i></span>
                     <h3>Smart Kiosk</h3>
                     <p>Automated service ticket terminal using AutoHotkey to streamline public triage.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="cleaning">
                     <span class="project-icon"><i class="fas fa-broom" aria-hidden="true"></i></span>
                     <h3>Preventive Maintenance</h3>
                     <p>Deep hardware cleaning and cable management to help extend component life.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="raid">
                     <span class="project-icon"><i class="fas fa-hdd" aria-hidden="true"></i></span>
                     <h3>RAID Strategy</h3>
                     <p>Optimising legacy machines with RAID to reduce the need for costly SSD and RAM upgrades.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="testing">
                     <span class="project-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
                     <h3>Debian Testing Station</h3>
                     <p>Custom diagnostics station running Debian for advanced data recovery.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="legal">
                     <span class="project-icon"><i class="fas fa-balance-scale" aria-hidden="true"></i></span>
                     <h3>Legal Department Migration</h3>
                     <p>Successful refresh of 26 workstations for the Legal Department with no delays.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="traffic_triage">
                     <span class="project-icon"><i class="fas fa-traffic-light" aria-hidden="true"></i></span>
                     <h3>Traffic Triage System</h3>
@@ -1490,9 +1552,13 @@
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">Systems &amp; infrastructure</p>
-                    <h2 class="section-title"><i class="fas fa-network-wired" aria-hidden="true"></i> Infrastructure Troubleshooting</h2>
+                    <h2 class="section-title">
+                        <i class="fas fa-network-wired" aria-hidden="true"></i>
+                        Infrastructure Troubleshooting
+                    </h2>
                 </div>
             </div>
+
             <div class="projects-grid">
                 <button class="project-card" type="button" data-project="profile_fix">
                     <span class="project-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
@@ -1500,6 +1566,7 @@
                     <p>Registry-level troubleshooting to recover corrupted user profiles without data loss.</p>
                     <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </button>
+
                 <button class="project-card" type="button" data-project="dns_sync">
                     <span class="project-icon"><i class="fas fa-server" aria-hidden="true"></i></span>
                     <h3>DHCP/DNS Synchronisation</h3>
@@ -1513,79 +1580,74 @@
             <div class="section-heading">
                 <div>
                     <p class="section-kicker">Professional development</p>
-                    <h2 class="section-title" id="certifications-title"><i class="fas fa-award" aria-hidden="true"></i> Professional Certifications</h2>
+                    <h2 class="section-title" id="certifications-title">
+                        <i class="fas fa-award" aria-hidden="true"></i>
+                        Certifications &amp; Professional Training
+                    </h2>
                 </div>
             </div>
+
             <div class="cert-grid">
                 <button class="cert-card" type="button" data-zoom="cert_electrotechnics.jpeg" aria-label="View Electrotechnics certificate">
                     <img src="cert_electrotechnics.jpeg" class="cert-img-thumb" alt="Electrotechnics certificate" loading="lazy">
                     <h3>Electrotechnics</h3>
                 </button>
+
                 <button class="cert-card" type="button" data-zoom="cert_google_it.jpg" aria-label="View Google IT Support certificate">
                     <img src="cert_google_it.jpg" class="cert-img-thumb" alt="Google IT Support certificate" loading="lazy">
                     <h3>Google IT Support Professional</h3>
                 </button>
+
                 <button class="cert-card" type="button" data-zoom="cert_inventory.jpg" aria-label="View Inventory Management certificate">
                     <img src="cert_inventory.jpg" class="cert-img-thumb" alt="Inventory Management certificate" loading="lazy">
                     <h3>Inventory Management</h3>
                 </button>
-                <button class="cert-card" type="button" data-zoom="cert_lgpd.jpg" aria-label="View LGPD certificate">
-                    <img src="cert_lgpd.jpg" class="cert-img-thumb" alt="LGPD certificate" loading="lazy">
-                    <h3>LGPD (Data Protection)</h3>
+
+                <button class="cert-card" type="button" data-zoom="cert_lgpd.jpg" aria-label="View Data Protection certificate">
+                    <img src="cert_lgpd.jpg" class="cert-img-thumb" alt="Data Protection and Information Security certificate" loading="lazy">
+                    <h3>Data Protection &amp; Information Security</h3>
                 </button>
+
                 <button class="cert-card" type="button" data-zoom="cert_networking.png" aria-label="View Networking Fundamentals certificate">
                     <img src="cert_networking.png" class="cert-img-thumb" alt="Networking Fundamentals certificate" loading="lazy">
                     <h3>Networking Fundamentals &amp; Physical Networks</h3>
                 </button>
+
                 <button class="cert-card" type="button" data-zoom="cert_it_fundamentals.png" aria-label="View IT Fundamentals certificate">
                     <img src="cert_it_fundamentals.png" class="cert-img-thumb" alt="IT Fundamentals certificate" loading="lazy">
                     <h3>IT Fundamentals &amp; Hardware Essentials</h3>
                 </button>
+
                 <article class="cert-card no-hover">
-                    <div class="cert-placeholder-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
+                    <div class="cert-placeholder-icon">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                    </div>
+                    <h3>Cybersecurity Fundamentals</h3>
+                    <p>SENAI training in cyber threats, authentication, security practices and data protection.</p>
+                </article>
+
+                <article class="cert-card no-hover">
+                    <div class="cert-placeholder-icon">
+                        <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                    </div>
                     <h3>Six Sigma Yellow Belt</h3>
                     <p>Process improvement methodology for identifying inefficiencies, reducing waste and improving operational workflows.</p>
                 </article>
-                <article class="cert-card no-hover">
-                    <div class="cert-placeholder-icon"><i class="fas fa-id-card" aria-hidden="true"></i></div>
-                    <h3>Driver's Licence Class 5 (BR)</h3>
-                    <p>Brazilian Class 5 driver's licence, supporting independent travel and field-support mobility.</p>
-                </article>
-            </div>
-        </section>
 
-        <section class="section" id="credentials" aria-labelledby="credentials-title">
-            <div class="section-heading">
-                <div>
-                    <p class="section-kicker">International readiness</p>
-                    <h2 class="section-title" id="credentials-title"><i class="fab fa-canadian-maple-leaf" aria-hidden="true"></i> Canadian Credentials</h2>
-                </div>
-            </div>
-            <div class="cred-grid">
-                <article class="cred-card">
-                    <i class="fas fa-university" aria-hidden="true"></i>
-                    <h3>ECA (WES)</h3>
-                    <p>Secondary School Diploma</p>
+                <article class="cert-card no-hover">
+                    <div class="cert-placeholder-icon">
+                        <i class="fas fa-hard-hat" aria-hidden="true"></i>
+                    </div>
+                    <h3>Occupational Health &amp; Safety</h3>
+                    <p>Workplace safety, personal protective equipment (PPE) and accident prevention training.</p>
                 </article>
-                <article class="cred-card">
-                    <i class="fas fa-language" aria-hidden="true"></i>
-                    <h3>IELTS (2023)</h3>
-                    <p>CLB 6</p>
-                </article>
-                <article class="cred-card">
-                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
-                    <h3>WHMIS 2015</h3>
-                    <p>Hazardous Materials Training</p>
-                </article>
-                <article class="cred-card">
-                    <i class="fas fa-hard-hat" aria-hidden="true"></i>
-                    <h3>OHS</h3>
-                    <p>Occupational Health &amp; Safety</p>
-                </article>
-                <article class="cred-card">
-                    <i class="fas fa-briefcase-medical" aria-hidden="true"></i>
-                    <h3>Common Worksite Injuries</h3>
-                    <p>Safety &amp; Prevention</p>
+
+                <article class="cert-card no-hover">
+                    <div class="cert-placeholder-icon">
+                        <i class="fas fa-id-card" aria-hidden="true"></i>
+                    </div>
+                    <h3>Brazilian Driver's Licence (A/B)</h3>
+                    <p>Valid driving licence with availability for field visits and professional travel.</p>
                 </article>
             </div>
         </section>
@@ -1594,28 +1656,52 @@
     <footer class="site-footer" id="contact">
         <div class="footer-inner">
             <p>© <span id="currentYear"></span> Fabio Rodrigues. Professional Portfolio.</p>
+
             <div class="footer-links">
-                <a href="mailto:fabio.rodrigues.infotech@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-                <a href="https://www.linkedin.com/in/fabiorodriguesinfotech/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-                <a href="resume.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> Resume</a>
+                <a href="mailto:fabio.rodrigues.infotech@gmail.com">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    Email
+                </a>
+
+                <a href="https://www.linkedin.com/in/fabiorodriguesinfotech/" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                </a>
+
+                <a href="curriculo.pdf" download>
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    Resume
+                </a>
             </div>
         </div>
     </footer>
 
     <div class="modal" id="projectModal" aria-hidden="true">
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <button class="modal-close" id="closeProjectModal" type="button" aria-label="Close project details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <button class="modal-close" id="closeProjectModal" type="button" aria-label="Close project details">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
             <div id="modalBody"></div>
         </div>
     </div>
 
     <div class="zoom-overlay" id="zoomOverlay" aria-hidden="true">
-        <button class="zoom-close" id="closeZoom" type="button" aria-label="Close image viewer"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <button class="zoom-close" id="closeZoom" type="button" aria-label="Close image viewer">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+
         <img class="zoomed-img" id="zoomedImg" src="" alt="Enlarged portfolio image" draggable="false">
+
         <div class="zoom-controls" aria-label="Image zoom controls">
-            <button class="zoom-ctrl-btn" id="zoomIn" type="button" aria-label="Zoom in"><i class="fas fa-plus" aria-hidden="true"></i></button>
-            <button class="zoom-ctrl-btn" id="zoomOut" type="button" aria-label="Zoom out"><i class="fas fa-minus" aria-hidden="true"></i></button>
-            <button class="zoom-ctrl-btn" id="zoomReset" type="button" aria-label="Reset zoom"><i class="fas fa-expand" aria-hidden="true"></i></button>
+            <button class="zoom-ctrl-btn" id="zoomIn" type="button" aria-label="Zoom in">
+                <i class="fas fa-plus" aria-hidden="true"></i>
+            </button>
+            <button class="zoom-ctrl-btn" id="zoomOut" type="button" aria-label="Zoom out">
+                <i class="fas fa-minus" aria-hidden="true"></i>
+            </button>
+            <button class="zoom-ctrl-btn" id="zoomReset" type="button" aria-label="Reset zoom">
+                <i class="fas fa-expand" aria-hidden="true"></i>
+            </button>
         </div>
     </div>
 
@@ -1681,6 +1767,7 @@
         const modalBody = document.getElementById("modalBody");
         const zoomOverlay = document.getElementById("zoomOverlay");
         const zoomedImg = document.getElementById("zoomedImg");
+
         let activeProjectImages = [];
         let activeSlide = 0;
         let zoomScale = 1;
@@ -1733,12 +1820,18 @@
 
         function moveSlide(step) {
             if (!activeProjectImages.length) return;
+
             activeSlide = (activeSlide + step + activeProjectImages.length) % activeProjectImages.length;
+
             modalBody.querySelectorAll(".carousel-img-wrapper").forEach((slide, index) => {
                 slide.classList.toggle("active", index === activeSlide);
             });
+
             const count = document.getElementById("carouselCount");
-            if (count) count.textContent = `${activeSlide + 1} / ${activeProjectImages.length}`;
+
+            if (count) {
+                count.textContent = `${activeSlide + 1} / ${activeProjectImages.length}`;
+            }
         }
 
         function openZoom(src, altText = "Enlarged portfolio image") {
@@ -1764,10 +1857,12 @@
 
         function adjustZoom(amount) {
             zoomScale = Math.min(4, Math.max(1, zoomScale + amount));
+
             if (zoomScale === 1) {
                 panX = 0;
                 panY = 0;
             }
+
             updateZoom();
         }
 
@@ -1783,6 +1878,7 @@
         });
 
         document.getElementById("closeProjectModal").addEventListener("click", closeProject);
+
         projectModal.addEventListener("click", (event) => {
             if (event.target === projectModal) closeProject();
         });
@@ -1790,8 +1886,14 @@
         modalBody.addEventListener("click", (event) => {
             const stepButton = event.target.closest("[data-slide-step]");
             const image = event.target.closest("[data-image]");
-            if (stepButton) moveSlide(Number(stepButton.dataset.slideStep));
-            if (image) openZoom(image.dataset.image, image.alt);
+
+            if (stepButton) {
+                moveSlide(Number(stepButton.dataset.slideStep));
+            }
+
+            if (image) {
+                openZoom(image.dataset.image, image.alt);
+            }
         });
 
         document.querySelectorAll("[data-zoom]").forEach((button) => {
@@ -1817,17 +1919,17 @@
 
         zoomedImg.addEventListener("pointerdown", (event) => {
             if (zoomScale <= 1) return;
+
             dragging = true;
             pointerStartX = event.clientX - panX;
             pointerStartY = event.clientY - panY;
-            pointerOriginX = panX;
-            pointerOriginY = panY;
             zoomOverlay.classList.add("dragging");
             zoomedImg.setPointerCapture(event.pointerId);
         });
 
         zoomedImg.addEventListener("pointermove", (event) => {
             if (!dragging) return;
+
             panX = event.clientX - pointerStartX;
             panY = event.clientY - pointerStartY;
             updateZoom();
@@ -1861,6 +1963,7 @@
         const skillCards = document.querySelectorAll(".skill-card");
         const skillSearch = document.getElementById("skillSearch");
         const emptySkills = document.getElementById("emptySkills");
+
         let activeFilter = "all";
 
         function filterSkills() {
@@ -1871,8 +1974,12 @@
                 const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
                 const matchesSearch = !query || card.dataset.search.includes(query) || card.textContent.toLowerCase().includes(query);
                 const visible = matchesFilter && matchesSearch;
+
                 card.hidden = !visible;
-                if (visible) visibleCount += 1;
+
+                if (visible) {
+                    visibleCount += 1;
+                }
             });
 
             emptySkills.style.display = visibleCount ? "none" : "block";
@@ -1881,16 +1988,19 @@
         filterButtons.forEach((button) => {
             button.addEventListener("click", () => {
                 activeFilter = button.dataset.filter;
+
                 filterButtons.forEach((filter) => {
                     const selected = filter === button;
                     filter.classList.toggle("active", selected);
                     filter.setAttribute("aria-pressed", String(selected));
                 });
+
                 filterSkills();
             });
         });
 
         skillSearch.addEventListener("input", filterSkills);
+
         document.getElementById("currentYear").textContent = new Date().getFullYear();
     </script>
 </body>
