@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta property="og:title" content="Fabio Rodrigues | IT Support Portfolio">
+    <meta property="og:description" content="IT support, systems, hardware maintenance and infrastructure projects.">
+    <meta property="og:image" content="https://fabiorodriguesinfotech.github.io/potifolio/thumbnail.png">
+    <meta property="og:url" content="https://fabiorodriguesinfotech.github.io/potifolio/">
+    <meta property="og:type" content="website">
+    <title>Fabio Rodrigues | IT Support Portfolio</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #07111f;
+            --surface: rgba(13, 29, 49, 0.82);
+            --surface-strong: #10243b;
+            --surface-soft: rgba(16, 36, 59, 0.62);
+            --accent: #66e3c4;
+            --accent-strong: #34c9b0;
+            --accent-blue: #72a8ff;
+            --text: #e9f1fb;
+            --muted: #a2b1c5;
+            --line: rgba(157, 190, 222, 0.15);
+            --shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+            --radius: 18px;
+            --content: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            isolation: isolate;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            color: inherit;
+        }
+
+        .video-background,
+        .video-overlay,
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .video-background {
+            z-index: -3;
+            overflow: hidden;
+            background: #07111f;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            opacity: 0.28;
+        }
+
+        .video-overlay {
+            z-index: -2;
+            background: linear-gradient(112deg, rgba(5, 14, 27, 0.97) 4%, rgba(7, 17, 31, 0.9) 45%, rgba(7, 17, 31, 0.72) 100%);
+        }
+
+        .ambient-glow {
+            z-index: -1;
+            background:
+                radial-gradient(circle at 12% 12%, rgba(52, 201, 176, 0.13), transparent 29rem),
+                radial-gradient(circle at 88% 38%, rgba(75, 128, 220, 0.12), transparent 32rem);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            border-bottom: 1px solid rgba(157, 190, 222, 0.1);
+            background: rgba(5, 14, 27, 0.78);
+            backdrop-filter: blur(18px);
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            width: min(var(--content), calc(100% - 48px));
+            min-height: 72px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 750;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.45);
+            border-radius: 11px;
+            background: linear-gradient(145deg, rgba(102, 227, 196, 0.2), rgba(114, 168, 255, 0.1));
+            color: var(--accent);
+            font-size: 0.86rem;
+            box-shadow: 0 0 24px rgba(102, 227, 196, 0.1);
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 25px;
+        }
+
+        .site-nav a {
+            position: relative;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 650;
+            transition: color 0.25s ease;
+        }
+
+        .site-nav a::after {
+            position: absolute;
+            right: 0;
+            bottom: -8px;
+            left: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--accent);
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .site-nav a:hover,
+        .site-nav a:focus-visible {
+            color: var(--text);
+        }
+
+        .site-nav a:hover::after,
+        .site-nav a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        main {
+            width: min(var(--content), calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 50px;
+            min-height: 440px;
+            padding: 82px 0 76px;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.19em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 27px;
+            height: 1px;
+            background: var(--accent);
+            content: "";
+        }
+
+        .hero h1 {
+            margin-bottom: 12px;
+            color: #f2f7ff;
+            font-size: clamp(2.8rem, 7vw, 5.6rem);
+            font-weight: 850;
+            letter-spacing: -0.065em;
+            line-height: 0.98;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-role {
+            margin-bottom: 18px;
+            color: #c7d5e8;
+            font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+            font-weight: 550;
+        }
+
+        .hero-description {
+            max-width: 690px;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.85;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 29px;
+        }
+
+        .button-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 47px;
+            padding: 0 19px;
+            border: 1px solid rgba(102, 227, 196, 0.48);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(102, 227, 196, 0.17), rgba(102, 227, 196, 0.06));
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 750;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .button-link.secondary {
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--text);
+        }
+
+        .button-link:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 28px rgba(52, 201, 176, 0.13);
+        }
+
+        .hero-orbit {
+            position: relative;
+            display: grid;
+            width: clamp(180px, 22vw, 265px);
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.2);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102, 227, 196, 0.13), rgba(16, 36, 59, 0.22) 58%, transparent 70%);
+            box-shadow: inset 0 0 55px rgba(102, 227, 196, 0.045), 0 0 70px rgba(52, 201, 176, 0.07);
+        }
+
+        .hero-orbit::before,
+        .hero-orbit::after {
+            position: absolute;
+            border: 1px solid rgba(114, 168, 255, 0.22);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .hero-orbit::before {
+            inset: 17px;
+        }
+
+        .hero-orbit::after {
+            inset: -15px;
+            border-style: dashed;
+            border-color: rgba(102, 227, 196, 0.15);
+        }
+
+        .orbit-core {
+            display: grid;
+            width: 112px;
+            height: 112px;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.35);
+            border-radius: 30px;
+            background: linear-gradient(145deg, rgba(24, 55, 78, 0.96), rgba(10, 28, 46, 0.96));
+            color: var(--accent);
+            font-size: 3rem;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3), 0 0 35px rgba(102, 227, 196, 0.13);
+            transform: rotate(-8deg);
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--bg);
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .orbit-dot.one { top: 18%; right: 14%; }
+        .orbit-dot.two { bottom: 13%; left: 19%; background: var(--accent-blue); box-shadow: 0 0 15px var(--accent-blue); }
+
+        .section {
+            padding: 34px 0 74px;
+            scroll-margin-top: 85px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 27px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-kicker {
+            margin-bottom: 7px;
+            color: var(--accent);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f1f6ff;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 780;
+            letter-spacing: -0.035em;
+        }
+
+        .section-title > i {
+            color: var(--accent);
+            font-size: 1.16rem;
+        }
+
+        .section-intro {
+            max-width: 650px;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.91rem;
+        }
+
+        .skill-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .skill-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-button {
+            min-height: 36px;
+            padding: 0 13px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            border-color: rgba(102, 227, 196, 0.58);
+            background: rgba(102, 227, 196, 0.12);
+            color: var(--accent);
+        }
+
+        .filter-button:active {
+            transform: scale(0.97);
+        }
+
+        .skill-search {
+            position: relative;
+            width: min(100%, 255px);
+        }
+
+        .skill-search i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            color: #7890a9;
+            font-size: 0.82rem;
+            transform: translateY(-50%);
+        }
+
+        .skill-search input {
+            width: 100%;
+            min-height: 39px;
+            padding: 0 13px 0 37px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(8, 20, 35, 0.75);
+            color: var(--text);
+            font-size: 0.8rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .skill-search input::placeholder {
+            color: #71859d;
+        }
+
+        .skill-search input:focus {
+            border-color: rgba(102, 227, 196, 0.58);
+            box-shadow: 0 0 0 3px rgba(102, 227, 196, 0.08);
+        }
+
+        .skills-grid,
+        .projects-grid,
+        .cert-grid,
+        .cred-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .skill-card,
+        .project-card,
+        .cert-card,
+        .cred-card {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(17, 39, 63, 0.83), rgba(10, 25, 43, 0.78));
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+            backdrop-filter: blur(12px);
+        }
+
+        .skill-card {
+            padding: 22px 21px 20px;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+        }
+
+        .skill-card::before,
+        .project-card::before,
+        .cert-card::before,
+        .cred-card::before {
+            position: absolute;
+            top: 0;
+            right: 18px;
+            left: 18px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(102, 227, 196, 0.48), transparent);
+            content: "";
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+
+        .skill-card:hover,
+        .project-card:hover,
+        .cert-card:hover,
+        .cred-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(102, 227, 196, 0.43);
+            background: linear-gradient(145deg, rgba(21, 49, 75, 0.94), rgba(11, 30, 49, 0.9));
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28), 0 0 25px rgba(102, 227, 196, 0.06);
+        }
+
+        .skill-card:hover::before,
+        .project-card:hover::before,
+        .cert-card:hover::before,
+        .cred-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card[hidden] {
+            display: none;
+        }
+
+        .skill-card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 17px;
+        }
+
+        .skill-icon {
+            display: grid;
+            flex: 0 0 49px;
+            width: 49px;
+            height: 49px;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.24);
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(102, 227, 196, 0.17), rgba(114, 168, 255, 0.1));
+            color: var(--accent);
+            font-size: 1.36rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .skill-card:nth-child(2n) .skill-icon {
+            border-color: rgba(114, 168, 255, 0.28);
+            background: linear-gradient(145deg, rgba(114, 168, 255, 0.17), rgba(102, 227, 196, 0.08));
+            color: #8db8ff;
+        }
+
+        .skill-card-heading {
+            min-width: 0;
+            padding-top: 2px;
+        }
+
+        .skill-card h3 {
+            color: #f0f6ff;
+            font-size: 1rem;
+            font-weight: 760;
+            line-height: 1.35;
+        }
+
+        .skill-type {
+            display: inline-block;
+            margin-top: 5px;
+            color: #86a0b9;
+            font-size: 0.64rem;
+            font-weight: 750;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        .skill-list {
+            display: grid;
+            gap: 9px;
+            list-style: none;
+        }
+
+        .skill-list li {
+            position: relative;
+            padding-left: 17px;
+            color: #b8c7d9;
+            font-size: 0.81rem;
+            line-height: 1.5;
+        }
+
+        .skill-list li::before {
+            position: absolute;
+            top: 0.65em;
+            left: 1px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            content: "";
+            box-shadow: 0 0 9px rgba(102, 227, 196, 0.55);
+        }
+
+        .empty-state {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 30px;
+            border: 1px dashed var(--line);
+            border-radius: 14px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .projects-grid {
+            margin-bottom: 37px;
+        }
+
+        .project-card {
+            display: flex;
+            min-height: 195px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 23px;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+        }
+
+        .project-icon {
+            display: grid;
+            width: 43px;
+            height: 43px;
+            margin-bottom: 18px;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.23);
+            border-radius: 12px;
+            background: rgba(102, 227, 196, 0.1);
+            color: var(--accent);
+            font-size: 1.15rem;
+        }
+
+        .project-card h3 {
+            margin-bottom: 7px;
+            color: #f1f6ff;
+            font-size: 1rem;
+            font-weight: 740;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 0.81rem;
+            line-height: 1.65;
+        }
+
+        .project-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: auto;
+            padding-top: 17px;
+            color: var(--accent);
+            font-size: 0.72rem;
+            font-weight: 750;
+            letter-spacing: 0.04em;
+        }
+
+        .cert-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .cert-card {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 13px;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .cert-card.no-hover {
+            cursor: default;
+        }
+
+        .cert-card.no-hover:hover {
+            transform: none;
+            border-color: var(--line);
+            background: linear-gradient(145deg, rgba(17, 39, 63, 0.83), rgba(10, 25, 43, 0.78));
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+        }
+
+        .cert-img-thumb {
+            display: block;
+            width: 100%;
+            height: 145px;
+            margin-bottom: 13px;
+            border: 1px solid rgba(157, 190, 222, 0.14);
+            border-radius: 10px;
+            background: rgba(4, 12, 22, 0.8);
+            object-fit: contain;
+            transition: border-color 0.25s ease, transform 0.35s ease;
+        }
+
+        .cert-card:not(.no-hover):hover .cert-img-thumb {
+            border-color: rgba(102, 227, 196, 0.48);
+            transform: scale(1.015);
+        }
+
+        .cert-card h3 {
+            color: #eef5ff;
+            font-size: 0.84rem;
+            font-weight: 720;
+            line-height: 1.4;
+        }
+
+        .cert-card p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 0.75rem;
+            line-height: 1.55;
+        }
+
+        .cert-placeholder-icon {
+            display: grid;
+            min-height: 145px;
+            margin-bottom: 13px;
+            place-items: center;
+            border: 1px solid rgba(157, 190, 222, 0.13);
+            border-radius: 10px;
+            background: linear-gradient(145deg, rgba(102, 227, 196, 0.1), rgba(114, 168, 255, 0.07));
+            color: var(--accent);
+            font-size: 2.2rem;
+        }
+
+        .cred-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        .cred-card {
+            display: flex;
+            min-height: 160px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 22px 16px;
+            text-align: center;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+        }
+
+        .cred-card > i {
+            margin-bottom: 14px;
+            color: var(--accent);
+            font-size: 1.65rem;
+        }
+
+        .cred-card h3 {
+            margin-bottom: 5px;
+            color: #f0f6ff;
+            font-size: 0.89rem;
+            font-weight: 740;
+        }
+
+        .cred-card p {
+            color: var(--muted);
+            font-size: 0.76rem;
+        }
+
+        .site-footer {
+            margin-top: 15px;
+            border-top: 1px solid var(--line);
+            background: rgba(5, 14, 27, 0.48);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            width: min(var(--content), calc(100% - 48px));
+            min-height: 90px;
+            margin: 0 auto;
+            color: #8195ad;
+            font-size: 0.76rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .modal,
+        .zoom-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: grid;
+            place-items: center;
+            padding: 22px;
+            background: rgba(2, 8, 16, 0.88);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            backdrop-filter: blur(14px);
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        .modal.active,
+        .zoom-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            width: min(900px, 100%);
+            max-height: min(90vh, 900px);
+            overflow-y: auto;
+            padding: clamp(22px, 4vw, 36px);
+            border: 1px solid rgba(102, 227, 196, 0.22);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #10243b, #091827);
+            box-shadow: var(--shadow);
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close,
+        .zoom-close {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            color: #eaf2fc;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .modal-close:hover,
+        .zoom-close:hover {
+            border-color: var(--accent);
+            background: rgba(102, 227, 196, 0.12);
+            color: var(--accent);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 19px;
+            right: 19px;
+        }
+
+        .modal-title {
+            padding-right: 55px;
+            margin-bottom: 19px;
+            color: var(--accent);
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+            font-weight: 780;
+            letter-spacing: -0.03em;
+        }
+
+        .carousel-container {
+            position: relative;
+            display: grid;
+            min-height: 230px;
+            height: clamp(230px, 48vw, 420px);
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: #03080e;
+        }
+
+        .carousel-img-wrapper {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .carousel-img-wrapper.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            cursor: zoom-in;
+            user-select: none;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            z-index: 5;
+            display: grid;
+            width: 43px;
+            height: 43px;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.46);
+            border-radius: 50%;
+            background: rgba(5, 14, 27, 0.82);
+            color: var(--accent);
+            cursor: pointer;
+            transform: translateY(-50%);
+            transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: #07111f;
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .nav-left { left: 14px; }
+        .nav-right { right: 14px; }
+
+        .carousel-count {
+            position: absolute;
+            right: 13px;
+            bottom: 12px;
+            z-index: 5;
+            padding: 5px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 999px;
+            background: rgba(2, 8, 16, 0.7);
+            color: #d9e5f4;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .modal-description {
+            margin: 20px 0;
+            color: #c1cede;
+            font-size: 0.91rem;
+            line-height: 1.8;
+        }
+
+        .modal-impact {
+            padding: 16px 18px;
+            border: 1px solid rgba(102, 227, 196, 0.16);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            background: rgba(102, 227, 196, 0.07);
+            color: #cfdae8;
+            font-size: 0.86rem;
+            line-height: 1.65;
+        }
+
+        .modal-impact strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--accent);
+            font-size: 0.68rem;
+            letter-spacing: 0.13em;
+        }
+
+        .zoom-overlay {
+            z-index: 1100;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.96);
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .zoom-overlay.dragging {
+            cursor: grabbing;
+        }
+
+        .zoom-close {
+            position: absolute;
+            top: 22px;
+            right: 25px;
+            z-index: 4;
+            width: 46px;
+            height: 46px;
+            font-size: 1.3rem;
+        }
+
+        .zoomed-img {
+            max-width: 90vw;
+            max-height: 88vh;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+            transform-origin: center;
+            transition: transform 0.08s ease-out;
+            cursor: inherit;
+        }
+
+        .zoom-controls {
+            position: absolute;
+            right: 25px;
+            bottom: 25px;
+            z-index: 4;
+            display: flex;
+            gap: 9px;
+        }
+
+        .zoom-ctrl-btn {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 1px solid rgba(102, 227, 196, 0.48);
+            border-radius: 50%;
+            background: rgba(16, 36, 59, 0.9);
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .zoom-ctrl-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                gap: 30px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cert-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .cred-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav-wrap {
+                width: min(100% - 32px, var(--content));
+                min-height: 64px;
+            }
+
+            .brand {
+                font-size: 0.8rem;
+            }
+
+            .site-nav {
+                gap: 13px;
+            }
+
+            .site-nav a {
+                font-size: 0.72rem;
+            }
+
+            .site-nav a:nth-child(4) {
+                display: none;
+            }
+
+            main {
+                width: min(100% - 32px, var(--content));
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding: 73px 0 50px;
+            }
+
+            .hero-orbit {
+                display: none;
+            }
+
+            .section {
+                padding: 27px 0 55px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+
+            .skill-tools {
+                align-items: stretch;
+            }
+
+            .skill-search {
+                width: 100%;
+            }
+
+            .cert-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cred-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer-inner {
+                width: min(100% - 32px, var(--content));
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                padding: 22px 0;
+            }
+        }
+
+        @media (max-width: 470px) {
+            .brand span:last-child {
+                display: none;
+            }
+
+            .site-nav {
+                gap: 14px;
+            }
+
+            .site-nav a {
+                font-size: 0.69rem;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-img-thumb,
+            .cert-placeholder-icon {
+                height: 115px;
+                min-height: 115px;
+            }
+
+            .cred-card {
+                min-height: 145px;
+                padding: 17px 12px;
+            }
+
+            .modal {
+                padding: 10px;
+            }
+
+            .modal-content {
+                max-height: 94vh;
+                padding: 22px 16px;
+                border-radius: 15px;
+            }
+
+            .carousel-container {
+                height: 245px;
+            }
+
+            .zoom-controls {
+                right: 14px;
+                bottom: 14px;
+            }
+
+            .zoom-ctrl-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .video-background {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-background" aria-hidden="true">
+        <video autoplay muted loop playsinline>
+            <source src="bg.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="brand" href="#top" aria-label="Fabio Rodrigues home">
+                <span class="brand-mark">FR</span>
+                <span>FABIO RODRIGUES</span>
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#credentials">Credentials</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">IT Support · Systems · Hardware</p>
+                <h1 id="hero-title">FABIO <span>RODRIGUES</span></h1>
+                <p class="hero-role">User Support Technician | Innovation &amp; Hardware Solutions</p>
+                <p class="hero-description">IT support professional focused on user assistance, systems troubleshooting, hardware maintenance and practical technology solutions.</p>
+                <div class="hero-actions">
+                    <a class="button-link" href="#skills"><i class="fas fa-layer-group" aria-hidden="true"></i> Explore my skills</a>
+                    <a class="button-link secondary" href="resume.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> Download resume</a>
+                    <a class="button-link secondary" href="mailto:fabio.rodrigues.infotech@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Get in touch</a>
+                </div>
+            </div>
+            <div class="hero-orbit" aria-hidden="true">
+                <span class="orbit-dot one"></span>
+                <span class="orbit-dot two"></span>
+                <div class="orbit-core"><i class="fas fa-laptop-code"></i></div>
+            </div>
+        </section>
+
+        <section class="section" id="skills" aria-labelledby="skills-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Technical expertise</p>
+                    <h2 class="section-title" id="skills-title"><i class="fas fa-bolt" aria-hidden="true"></i> Technical Skills</h2>
+                    <p class="section-intro">A practical overview of the systems, tools and support areas I work with.</p>
+                </div>
+            </div>
+
+            <div class="skill-tools">
+                <div class="skill-filters" role="group" aria-label="Filter skills">
+                    <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All skills</button>
+                    <button class="filter-button" type="button" data-filter="end-user" aria-pressed="false">End-user support</button>
+                    <button class="filter-button" type="button" data-filter="systems" aria-pressed="false">Systems</button>
+                    <button class="filter-button" type="button" data-filter="infrastructure" aria-pressed="false">Infrastructure</button>
+                    <button class="filter-button" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+                    <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
+                </div>
+                <label class="skill-search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input id="skillSearch" type="search" placeholder="Search skills..." autocomplete="off" aria-label="Search technical skills">
+                </label>
+            </div>
+
+            <div class="skills-grid" id="skillsGrid">
+                <article class="skill-card" data-category="end-user" data-search="microsoft office libreoffice licence licensing activation installation configuration customization">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-file-word" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Microsoft Office &amp; LibreOffice</h3>
+                            <span class="skill-type">Productivity software</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Licence management and activation</li>
+                        <li>Installation, configuration and customization</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="systems" data-search="windows installation licence licensing configuration advanced troubleshooting registry command prompt cmd permissions access network drive mapping event viewer analysis root cause">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fa-brands fa-windows" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Windows</h3>
+                            <span class="skill-type">Operating systems</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Installation, licence activation and configuration</li>
+                        <li>Advanced troubleshooting</li>
+                        <li>Registry and Command Prompt (CMD) diagnostics</li>
+                        <li>Access permissions and network drive mapping</li>
+                        <li>Event Viewer analysis and root cause identification</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="infrastructure" data-search="active directory dhcp dns directory services network services troubleshooting">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Active Directory, DHCP &amp; DNS</h3>
+                            <span class="skill-type">Directory &amp; network services</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Active Directory environment support</li>
+                        <li>DHCP and DNS troubleshooting</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="systems" data-search="linux installation configuration troubleshooting operating system debian">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fa-brands fa-linux" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Linux</h3>
+                            <span class="skill-type">Operating systems</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Installation and configuration</li>
+                        <li>System troubleshooting</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="end-user" data-search="digital certificate certificate usb token cloud installation troubleshooting">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Digital Certificates</h3>
+                            <span class="skill-type">Authentication</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>USB token and cloud certificate installation</li>
+                        <li>Configuration and troubleshooting</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="end-user" data-search="cloud drive storage configuration troubleshooting user support">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Cloud Storage &amp; Drive Support</h3>
+                            <span class="skill-type">Cloud services</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Cloud storage and drive configuration</li>
+                        <li>Troubleshooting and end-user support</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="hardware" data-search="hardware maintenance lenovo dell corrective preventive thermal paste replacement upgrades troubleshooting stress tests diagnostics">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Hardware Maintenance</h3>
+                            <span class="skill-type">Lenovo &amp; Dell systems</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Corrective and preventive maintenance</li>
+                        <li>Thermal paste replacement</li>
+                        <li>Hardware upgrades</li>
+                        <li>Troubleshooting and stress testing</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="data" data-search="database databases mysql mariadb relational data">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Database Systems</h3>
+                            <span class="skill-type">Database platforms</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>MySQL</li>
+                        <li>MariaDB</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="infrastructure" data-search="network networking lan wan configuration troubleshooting connectivity">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Networking</h3>
+                            <span class="skill-type">Network infrastructure</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>LAN/WAN configuration</li>
+                        <li>Network troubleshooting</li>
+                    </ul>
+                </article>
+
+                <article class="skill-card" data-category="end-user" data-search="printers printer drivers installation configuration network scanner troubleshooting scanning">
+                    <div class="skill-card-top">
+                        <div class="skill-icon"><i class="fas fa-print" aria-hidden="true"></i></div>
+                        <div class="skill-card-heading">
+                            <h3>Printers &amp; Scanners</h3>
+                            <span class="skill-type">Peripherals</span>
+                        </div>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Driver installation and configuration</li>
+                        <li>Network scanner configuration</li>
+                        <li>Troubleshooting</li>
+                    </ul>
+                </article>
+                <p class="empty-state" id="emptySkills">No matching skills found. Try another search term or filter.</p>
+            </div>
+        </section>
+
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Selected work</p>
+                    <h2 class="section-title" id="projects-title"><i class="fas fa-microchip" aria-hidden="true"></i> Hardware &amp; Systems Projects</h2>
+                    <p class="section-intro">Selected technical projects demonstrating practical problem-solving and implementation.</p>
+                </div>
+            </div>
+            <div class="projects-grid">
+                <button class="project-card" type="button" data-project="sigma">
+                    <span class="project-icon"><i class="fas fa-database" aria-hidden="true"></i></span>
+                    <h3>SIGMA System</h3>
+                    <p>Asset management database built to track hardware lifecycles and optimize inventory.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="kiosk">
+                    <span class="project-icon"><i class="fas fa-keyboard" aria-hidden="true"></i></span>
+                    <h3>Smart Kiosk</h3>
+                    <p>Automated service ticket terminal using AutoHotkey to streamline public triage.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="cleaning">
+                    <span class="project-icon"><i class="fas fa-broom" aria-hidden="true"></i></span>
+                    <h3>Preventive Maintenance</h3>
+                    <p>Deep hardware cleaning and cable management to help extend component life.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="raid">
+                    <span class="project-icon"><i class="fas fa-hdd" aria-hidden="true"></i></span>
+                    <h3>RAID Strategy</h3>
+                    <p>Optimising legacy machines with RAID to reduce the need for costly SSD and RAM upgrades.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="testing">
+                    <span class="project-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                    <h3>Debian Testing Station</h3>
+                    <p>Custom diagnostics station running Debian for advanced data recovery.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="legal">
+                    <span class="project-icon"><i class="fas fa-balance-scale" aria-hidden="true"></i></span>
+                    <h3>Legal Department Migration</h3>
+                    <p>Successful refresh of 26 workstations for the Legal Department with no delays.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="traffic_triage">
+                    <span class="project-icon"><i class="fas fa-traffic-light" aria-hidden="true"></i></span>
+                    <h3>Traffic Triage System</h3>
+                    <p>Custom physical triage interface and network-alert system built to route citizen requests.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Systems &amp; infrastructure</p>
+                    <h2 class="section-title"><i class="fas fa-network-wired" aria-hidden="true"></i> Infrastructure Troubleshooting</h2>
+                </div>
+            </div>
+            <div class="projects-grid">
+                <button class="project-card" type="button" data-project="profile_fix">
+                    <span class="project-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+                    <h3>Active Directory Profile Recovery</h3>
+                    <p>Registry-level troubleshooting to recover corrupted user profiles without data loss.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+                <button class="project-card" type="button" data-project="dns_sync">
+                    <span class="project-icon"><i class="fas fa-server" aria-hidden="true"></i></span>
+                    <h3>DHCP/DNS Synchronisation</h3>
+                    <p>Resolved hostname resolution failures affecting scanners and shared network resources.</p>
+                    <span class="project-open">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </button>
+            </div>
+        </section>
+
+        <section class="section" id="certifications" aria-labelledby="certifications-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Professional development</p>
+                    <h2 class="section-title" id="certifications-title"><i class="fas fa-award" aria-hidden="true"></i> Professional Certifications</h2>
+                </div>
+            </div>
+            <div class="cert-grid">
+                <button class="cert-card" type="button" data-zoom="cert_electrotechnics.jpeg" aria-label="View Electrotechnics certificate">
+                    <img src="cert_electrotechnics.jpeg" class="cert-img-thumb" alt="Electrotechnics certificate" loading="lazy">
+                    <h3>Electrotechnics</h3>
+                </button>
+                <button class="cert-card" type="button" data-zoom="cert_google_it.jpg" aria-label="View Google IT Support certificate">
+                    <img src="cert_google_it.jpg" class="cert-img-thumb" alt="Google IT Support certificate" loading="lazy">
+                    <h3>Google IT Support Professional</h3>
+                </button>
+                <button class="cert-card" type="button" data-zoom="cert_inventory.jpg" aria-label="View Inventory Management certificate">
+                    <img src="cert_inventory.jpg" class="cert-img-thumb" alt="Inventory Management certificate" loading="lazy">
+                    <h3>Inventory Management</h3>
+                </button>
+                <button class="cert-card" type="button" data-zoom="cert_lgpd.jpg" aria-label="View LGPD certificate">
+                    <img src="cert_lgpd.jpg" class="cert-img-thumb" alt="LGPD certificate" loading="lazy">
+                    <h3>LGPD (Data Protection)</h3>
+                </button>
+                <button class="cert-card" type="button" data-zoom="cert_networking.png" aria-label="View Networking Fundamentals certificate">
+                    <img src="cert_networking.png" class="cert-img-thumb" alt="Networking Fundamentals certificate" loading="lazy">
+                    <h3>Networking Fundamentals &amp; Physical Networks</h3>
+                </button>
+                <button class="cert-card" type="button" data-zoom="cert_it_fundamentals.png" aria-label="View IT Fundamentals certificate">
+                    <img src="cert_it_fundamentals.png" class="cert-img-thumb" alt="IT Fundamentals certificate" loading="lazy">
+                    <h3>IT Fundamentals &amp; Hardware Essentials</h3>
+                </button>
+                <article class="cert-card no-hover">
+                    <div class="cert-placeholder-icon"><i class="fas fa-chart-pie" aria-hidden="true"></i></div>
+                    <h3>Six Sigma Yellow Belt</h3>
+                    <p>Process improvement methodology for identifying inefficiencies, reducing waste and improving operational workflows.</p>
+                </article>
+                <article class="cert-card no-hover">
+                    <div class="cert-placeholder-icon"><i class="fas fa-id-card" aria-hidden="true"></i></div>
+                    <h3>Driver's Licence Class 5 (BR)</h3>
+                    <p>Brazilian Class 5 driver's licence, supporting independent travel and field-support mobility.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="credentials" aria-labelledby="credentials-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">International readiness</p>
+                    <h2 class="section-title" id="credentials-title"><i class="fab fa-canadian-maple-leaf" aria-hidden="true"></i> Canadian Credentials</h2>
+                </div>
+            </div>
+            <div class="cred-grid">
+                <article class="cred-card">
+                    <i class="fas fa-university" aria-hidden="true"></i>
+                    <h3>ECA (WES)</h3>
+                    <p>Secondary School Diploma</p>
+                </article>
+                <article class="cred-card">
+                    <i class="fas fa-language" aria-hidden="true"></i>
+                    <h3>IELTS (2023)</h3>
+                    <p>CLB 6</p>
+                </article>
+                <article class="cred-card">
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                    <h3>WHMIS 2015</h3>
+                    <p>Hazardous Materials Training</p>
+                </article>
+                <article class="cred-card">
+                    <i class="fas fa-hard-hat" aria-hidden="true"></i>
+                    <h3>OHS</h3>
+                    <p>Occupational Health &amp; Safety</p>
+                </article>
+                <article class="cred-card">
+                    <i class="fas fa-briefcase-medical" aria-hidden="true"></i>
+                    <h3>Common Worksite Injuries</h3>
+                    <p>Safety &amp; Prevention</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="footer-inner">
+            <p>© <span id="currentYear"></span> Fabio Rodrigues. Professional Portfolio.</p>
+            <div class="footer-links">
+                <a href="mailto:fabio.rodrigues.infotech@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+                <a href="https://www.linkedin.com/in/fabiorodriguesinfotech/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                <a href="resume.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> Resume</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="projectModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeProjectModal" type="button" aria-label="Close project details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="zoom-overlay" id="zoomOverlay" aria-hidden="true">
+        <button class="zoom-close" id="closeZoom" type="button" aria-label="Close image viewer"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <img class="zoomed-img" id="zoomedImg" src="" alt="Enlarged portfolio image" draggable="false">
+        <div class="zoom-controls" aria-label="Image zoom controls">
+            <button class="zoom-ctrl-btn" id="zoomIn" type="button" aria-label="Zoom in"><i class="fas fa-plus" aria-hidden="true"></i></button>
+            <button class="zoom-ctrl-btn" id="zoomOut" type="button" aria-label="Zoom out"><i class="fas fa-minus" aria-hidden="true"></i></button>
+            <button class="zoom-ctrl-btn" id="zoomReset" type="button" aria-label="Reset zoom"><i class="fas fa-expand" aria-hidden="true"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const projects = {
+            sigma: {
+                title: "SIGMA System",
+                description: "SIGMA is a comprehensive asset management database built to track hardware lifecycles.",
+                impact: "Optimised support response times and inventory tracking.",
+                images: ["sigma_1.png", "sigma_2.png", "sigma_3.png"]
+            },
+            kiosk: {
+                title: "Smart Self-Service Kiosk",
+                description: "Automated terminal using AutoHotkey to eliminate manual triage staff.",
+                impact: "Zero-cost hardware solution that reduced wait times.",
+                images: ["s_kiosk.jpg"]
+            },
+            cleaning: {
+                title: "Preventive Maintenance",
+                description: "Deep internal cleaning and structured cable management routine.",
+                impact: "Increased hardware longevity and reduced failure rates.",
+                images: ["cleaning.jpg", "cleaning_1.jpg"]
+            },
+            raid: {
+                title: "Strategic RAID Implementation",
+                description: "Implementing RAID configurations on legacy machines to improve performance.",
+                impact: "Saved significant budget by repurposing legacy hardware.",
+                images: ["raid.jpg", "raid_1.jpg", "raid_2.jpg", "raid_3.jpg"]
+            },
+            testing: {
+                title: "Debian Linux Testing Station",
+                description: "Dedicated diagnostics station running a custom Debian environment.",
+                impact: "Improved diagnostic accuracy and streamlined data recovery.",
+                images: ["testing_station.jpg"]
+            },
+            legal: {
+                title: "Legal Department Migration",
+                description: "Full hardware refresh for the municipal legal department.",
+                impact: "26 workstations deployed with zero downtime.",
+                images: []
+            },
+            traffic_triage: {
+                title: "Traffic Department Triage Terminal",
+                description: "Designed and deployed an ergonomic, self-service routing terminal to resolve bottlenecks and long wait times at the main intake balcony. The physical console features an inclusive, high-visibility layout built upon a repurposed legacy monitor stand and a custom-mapped mechanical input pad. On the software side, an optimized AutoHotkey script acts as an input hook, intercepting keystrokes to fire custom command-line network notifications. These alerts are instantly broadcast across the local subnet to predefined target clusters grouped by hostnames.",
+                impact: "Drastically reduced front-desk crowding by triggering immediate on-screen pop-ups directly on targeted backend workstations, optimizing response times. The successful deployment received formal commendations from Traffic Department leadership.",
+                images: ["traffic.jpg", "traffic_1.jpg", "traffic_2.jpg"]
+            },
+            profile_fix: {
+                title: "Active Directory Profile Recovery",
+                description: "Advanced registry-level fix for Active Directory user profile load failures. Resolved temporary profile errors by correcting SID registry keys and resetting profile state values.",
+                impact: "Eliminated the need for profile recreation, preserving user data and settings.",
+                images: []
+            },
+            dns_sync: {
+                title: "DHCP/DNS Infrastructure Fix",
+                description: "Resolved critical network-wide resolution failures affecting scanners and shared resources. Implemented Dynamic Update Credentials in DHCP and reconciled DNS records.",
+                impact: "Restored full functionality to network hardware and stabilized internal name resolution.",
+                images: []
+            }
+        };
+
+        const projectModal = document.getElementById("projectModal");
+        const modalBody = document.getElementById("modalBody");
+        const zoomOverlay = document.getElementById("zoomOverlay");
+        const zoomedImg = document.getElementById("zoomedImg");
+        let activeProjectImages = [];
+        let activeSlide = 0;
+        let zoomScale = 1;
+        let panX = 0;
+        let panY = 0;
+        let pointerStartX = 0;
+        let pointerStartY = 0;
+        let dragging = false;
+
+        function openProject(key) {
+            const project = projects[key];
+            if (!project) return;
+
+            activeProjectImages = project.images;
+            activeSlide = 0;
+
+            const carousel = activeProjectImages.length
+                ? `<div class="carousel-container" id="projectCarousel">
+                    ${activeProjectImages.map((src, index) => `
+                        <div class="carousel-img-wrapper${index === 0 ? " active" : ""}" data-slide="${index}">
+                            <img class="carousel-img" src="${src}" alt="${project.title} image ${index + 1}" data-image="${src}" draggable="false">
+                        </div>
+                    `).join("")}
+                    ${activeProjectImages.length > 1 ? `
+                        <button class="nav-btn nav-left" type="button" data-slide-step="-1" aria-label="Previous image"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="nav-btn nav-right" type="button" data-slide-step="1" aria-label="Next image"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                        <span class="carousel-count" id="carouselCount">1 / ${activeProjectImages.length}</span>
+                    ` : ""}
+                </div>`
+                : "";
+
+            modalBody.innerHTML = `
+                <h2 class="modal-title" id="modalTitle">${project.title}</h2>
+                ${carousel}
+                <p class="modal-description">${project.description}</p>
+                <div class="modal-impact"><strong>PROJECT IMPACT</strong>${project.impact}</div>
+            `;
+
+            projectModal.classList.add("active");
+            projectModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-open");
+            document.getElementById("closeProjectModal").focus();
+        }
+
+        function closeProject() {
+            projectModal.classList.remove("active");
+            projectModal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-open");
+        }
+
+        function moveSlide(step) {
+            if (!activeProjectImages.length) return;
+            activeSlide = (activeSlide + step + activeProjectImages.length) % activeProjectImages.length;
+            modalBody.querySelectorAll(".carousel-img-wrapper").forEach((slide, index) => {
+                slide.classList.toggle("active", index === activeSlide);
+            });
+            const count = document.getElementById("carouselCount");
+            if (count) count.textContent = `${activeSlide + 1} / ${activeProjectImages.length}`;
+        }
+
+        function openZoom(src, altText = "Enlarged portfolio image") {
+            zoomedImg.src = src;
+            zoomedImg.alt = altText;
+            resetZoom();
+            zoomOverlay.classList.add("active");
+            zoomOverlay.setAttribute("aria-hidden", "false");
+            document.getElementById("closeZoom").focus();
+        }
+
+        function closeZoom() {
+            zoomOverlay.classList.remove("active");
+            zoomOverlay.setAttribute("aria-hidden", "true");
+            zoomOverlay.classList.remove("dragging");
+            dragging = false;
+        }
+
+        function updateZoom() {
+            zoomedImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+            zoomOverlay.style.cursor = zoomScale > 1 ? "grab" : "default";
+        }
+
+        function adjustZoom(amount) {
+            zoomScale = Math.min(4, Math.max(1, zoomScale + amount));
+            if (zoomScale === 1) {
+                panX = 0;
+                panY = 0;
+            }
+            updateZoom();
+        }
+
+        function resetZoom() {
+            zoomScale = 1;
+            panX = 0;
+            panY = 0;
+            updateZoom();
+        }
+
+        document.querySelectorAll("[data-project]").forEach((button) => {
+            button.addEventListener("click", () => openProject(button.dataset.project));
+        });
+
+        document.getElementById("closeProjectModal").addEventListener("click", closeProject);
+        projectModal.addEventListener("click", (event) => {
+            if (event.target === projectModal) closeProject();
+        });
+
+        modalBody.addEventListener("click", (event) => {
+            const stepButton = event.target.closest("[data-slide-step]");
+            const image = event.target.closest("[data-image]");
+            if (stepButton) moveSlide(Number(stepButton.dataset.slideStep));
+            if (image) openZoom(image.dataset.image, image.alt);
+        });
+
+        document.querySelectorAll("[data-zoom]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const image = button.querySelector("img");
+                openZoom(button.dataset.zoom, image ? image.alt : "Portfolio certificate");
+            });
+        });
+
+        document.getElementById("closeZoom").addEventListener("click", closeZoom);
+        document.getElementById("zoomIn").addEventListener("click", () => adjustZoom(0.25));
+        document.getElementById("zoomOut").addEventListener("click", () => adjustZoom(-0.25));
+        document.getElementById("zoomReset").addEventListener("click", resetZoom);
+
+        zoomOverlay.addEventListener("click", (event) => {
+            if (event.target === zoomOverlay) closeZoom();
+        });
+
+        zoomOverlay.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            adjustZoom(event.deltaY < 0 ? 0.2 : -0.2);
+        }, { passive: false });
+
+        zoomedImg.addEventListener("pointerdown", (event) => {
+            if (zoomScale <= 1) return;
+            dragging = true;
+            pointerStartX = event.clientX - panX;
+            pointerStartY = event.clientY - panY;
+            pointerOriginX = panX;
+            pointerOriginY = panY;
+            zoomOverlay.classList.add("dragging");
+            zoomedImg.setPointerCapture(event.pointerId);
+        });
+
+        zoomedImg.addEventListener("pointermove", (event) => {
+            if (!dragging) return;
+            panX = event.clientX - pointerStartX;
+            panY = event.clientY - pointerStartY;
+            updateZoom();
+        });
+
+        function stopDragging() {
+            dragging = false;
+            zoomOverlay.classList.remove("dragging");
+        }
+
+        zoomedImg.addEventListener("pointerup", stopDragging);
+        zoomedImg.addEventListener("pointercancel", stopDragging);
+        zoomedImg.addEventListener("lostpointercapture", stopDragging);
+
+        document.addEventListener("keydown", (event) => {
+            if (zoomOverlay.classList.contains("active")) {
+                if (event.key === "Escape") closeZoom();
+                if (event.key === "+" || event.key === "=") adjustZoom(0.2);
+                if (event.key === "-") adjustZoom(-0.2);
+                return;
+            }
+
+            if (projectModal.classList.contains("active")) {
+                if (event.key === "Escape") closeProject();
+                if (event.key === "ArrowLeft") moveSlide(-1);
+                if (event.key === "ArrowRight") moveSlide(1);
+            }
+        });
+
+        const filterButtons = document.querySelectorAll("[data-filter]");
+        const skillCards = document.querySelectorAll(".skill-card");
+        const skillSearch = document.getElementById("skillSearch");
+        const emptySkills = document.getElementById("emptySkills");
+        let activeFilter = "all";
+
+        function filterSkills() {
+            const query = skillSearch.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            skillCards.forEach((card) => {
+                const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
+                const matchesSearch = !query || card.dataset.search.includes(query) || card.textContent.toLowerCase().includes(query);
+                const visible = matchesFilter && matchesSearch;
+                card.hidden = !visible;
+                if (visible) visibleCount += 1;
+            });
+
+            emptySkills.style.display = visibleCount ? "none" : "block";
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                activeFilter = button.dataset.filter;
+                filterButtons.forEach((filter) => {
+                    const selected = filter === button;
+                    filter.classList.toggle("active", selected);
+                    filter.setAttribute("aria-pressed", String(selected));
+                });
+                filterSkills();
+            });
+        });
+
+        skillSearch.addEventListener("input", filterSkills);
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
